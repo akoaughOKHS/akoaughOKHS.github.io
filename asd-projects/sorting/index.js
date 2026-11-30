@@ -15,8 +15,7 @@ The CSS ids you will work with are:
 
 // TODO 2: Implement bubbleSort
 async function bubbleSort(array) {
-    var index = partition(index);
-    for (var i = 0; i <= array.length - 1; i++) {
+    for (var i = 0; i < array.length - 1; i++) {
     for (var j = array.length - 1; j >= i + 1; j--) {
       if (array[j].value < array[j - 1].value) {
         swap(array, j, j - 1);
@@ -30,20 +29,36 @@ async function bubbleSort(array) {
 
 // TODO 3: Implement quickSort
 async function quickSort(array, left, right) {
-    if (right - left > 0) {
-        index = partition(array, left, right);
-        if (left < (index - 1)) {
-            quickSort(array, left, index - 1);
+        var index = await 
+        partition(array, left, right);
+        if (left < index - 1) {
+            await quickSort(array, left, index - 1);
         }
-        if (index < right) {
-            quickSort(array, index, right);
+        if (right > index) {
+            await quickSort(array, index, right);
         }
     }
 
-}
+
 
 // TODOs 4 & 5: Implement partition
-
+async function partition(array, left, right) {
+    var pivot = array[Math.floor((right + left) / 2)]
+    while(left < right) {
+        while(array[left].value < pivot) {
+            left++;
+        } 
+        while(array[right].value > pivot) {
+            right--;
+        } 
+        if (left < right) {
+            swap(array, left, right);
+            updateCounter(quickCounter)
+            await sleep();
+        }
+    }
+    return left + 1;
+}
 
 // TODO 1: Implement swap
 function swap(array, i, j) {
