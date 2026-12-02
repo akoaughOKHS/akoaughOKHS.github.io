@@ -16,57 +16,54 @@ The CSS ids you will work with are:
 // TODO 2: Implement bubbleSort
 // This function sorts items using the bubbleSort method
 async function bubbleSort(array) {
-    for (var i = 0; i < array.length - 1; i++) {
-        for (var j = array.length - 1; j >= i + 1; j--) {
-            if (array[j].value < array[j - 1].value) {
-                swap(array, j, j - 1);
-                updateCounter(bubbleCounter);
-                await sleep();
-            }
-        }
+  for (var i = 0; i < array.length - 1; i++) {
+    for (var j = array.length - 1; j >= i + 1; j--) {
+      if (array[j].value < array[j - 1].value) {
+        swap(array, j, j - 1);
+        updateCounter(bubbleCounter);
+        await sleep();
+      }
     }
+  }
 }
-
 
 // TODO 3: Implement quickSort
 // This function sorts items using the quick sort method
 async function quickSort(array, left, right) {
-    var index = await partition(array, left, right);
-        if (left < index - 1) {
-            await quickSort(array, left, index - 1);
-        }
-        if (right > index) {
-            await quickSort(array, index, right);
-        }
-    }
-
-
+  var index = await partition(array, left, right);
+  if (left < index - 1) {
+    await quickSort(array, left, index - 1);
+  }
+  if (right > index) {
+    await quickSort(array, index, right);
+  }
+}
 
 // TODOs 4 & 5: Implement partition
 // This function creates a partion that is used by the quickSort method
 async function partition(array, left, right) {
-    var pivot = array[Math.floor((right + left) / 2)].value
-    while(left < right) {
-        while(array[left].value < pivot) {
-            left++;
-        } 
-        while(array[right].value > pivot) {
-            right--;
-        } 
-        if (left < right) {
-            swap(array, left, right);
-            updateCounter(quickCounter)
-            await sleep();
-        }
+  var pivot = array[Math.floor((right + left) / 2)].value;
+  while (left < right) {
+    while (array[left].value < pivot) {
+      left++;
     }
-    return left + 1;
+    while (array[right].value > pivot) {
+      right--;
+    }
+    if (left < right) {
+      swap(array, left, right);
+      updateCounter(quickCounter);
+      await sleep();
+    }
+  }
+  return left + 1;
 }
 
 // TODO 1: Implement swap
 // This function allows the bubbleSort method to work by swapping two values in an array
 function swap(array, i, j) {
-    [array[i], array[j]] = [array[j], array[i]];
-    drawSwap(array, i, j);
+  [array[i], array[j]] = [array[j], array[i]];
+  drawSwap(array, i, j);
 }
 
 ///////////////////////////////////////////////////////////////////////
@@ -76,22 +73,24 @@ function swap(array, i, j) {
 //////////////////////////// HELPER FUNCTIONS /////////////////////////
 
 // this function makes the program pause by SLEEP_AMOUNT milliseconds whenever it is called
-function sleep(){
-    return new Promise(resolve => setTimeout(resolve, SLEEP_AMOUNT));
+function sleep() {
+  return new Promise((resolve) => setTimeout(resolve, SLEEP_AMOUNT));
 }
 
 // This function draws the swap on the screen
-function drawSwap(array, i, j){
-    let element1 = array[i];
-    let element2 = array[j];
+function drawSwap(array, i, j) {
+  let element1 = array[i];
+  let element2 = array[j];
 
-    let temp = parseFloat($(element1.id).css("top")) + "px";
+  let temp = parseFloat($(element1.id).css("top")) + "px";
 
-    $(element1.id).css("top", parseFloat($(element2.id).css("top")) + "px");
-    $(element2.id).css("top", temp);
+  $(element1.id).css("top", parseFloat($(element2.id).css("top")) + "px");
+  $(element2.id).css("top", temp);
 }
 
 // This function updates the specified counter
-function updateCounter(counter){
-    $(counter).text("Move Count: " + (parseFloat($(counter).text().replace(/^\D+/g, '')) + 1));
+function updateCounter(counter) {
+  $(counter).text(
+    "Move Count: " + (parseFloat($(counter).text().replace(/^\D+/g, "")) + 1),
+  );
 }
