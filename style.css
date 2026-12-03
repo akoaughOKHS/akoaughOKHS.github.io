@@ -1,7 +1,7 @@
 body {
     background-image: url(https://i.pinimg.com/originals/59/9d/0d/599d0d9ed46bee9838cf52f59c0ee0fb.gif);
     background-size: cover;
-    color: rgb(255, 253, 253);
+    color: rgb(20, 20, 20);
     padding: 120px;
     font-family: Arial, sans-serrif;
 
@@ -82,7 +82,7 @@ main {
 
 /* intrests section styles */
 #interests {
-    border: 10px silver ridge;
+    border: 10px rgb(3, 103, 179) ridge;
     padding: 8px;
     margin-top: 20px;
 
