@@ -41,6 +41,7 @@ function runProgram() {
   function newFrame() {
     reDrawPaddles();
     movePaddles();
+    
   }
 
   /* 
@@ -85,16 +86,16 @@ function runProgram() {
 
   function handleKeyDown(event) {
     if (event.Key === "arrowUp") {
-      leftPaddle.speedY = 10;
+      leftPaddle.speedY = -5;
     }
     if (event.Key === "arrowDown") {
-      leftPaddle.speedY = 10;
+      leftPaddle.speedY = 5;
     }
     if (event.Key === "W") {
-      rightPaddle.speedY = 10;
+      rightPaddle.speedY = -5;
     }
     if (event.Key === "S") {
-      rightPaddle.speedY = 10;
+      rightPaddle.speedY = 5;
     }
   }
 
